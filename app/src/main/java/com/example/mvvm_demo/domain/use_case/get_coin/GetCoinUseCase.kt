@@ -11,6 +11,9 @@ import java.io.IOException
 import javax.inject.Inject
 
 class GetCoinUseCase @Inject constructor(
+    // 1. we ae not using @inject because inside the module we used @provide for best practices,
+    // 2. If you want to use  @inject, then first remove @provides for best practices
+    // in above only one be used and we are using first one.
     private val repository: CoinRepository
 ) {
     operator fun invoke(coinId: String): Flow<Resource<CoinDetail>> = flow {
