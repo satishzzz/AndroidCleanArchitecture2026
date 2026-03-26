@@ -92,4 +92,7 @@ dependencies {
     // Paging
     implementation(libs.androidx.paging.runtime)
     implementation(libs.androidx.paging.compose)
+
+    //mock Server
+    implementation(libs.mockwebserver)
 }

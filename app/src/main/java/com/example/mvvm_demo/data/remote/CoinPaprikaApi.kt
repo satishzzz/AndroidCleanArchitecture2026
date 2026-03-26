@@ -4,12 +4,18 @@ import com.example.mvvm_demo.data.remote.dto.CoinDetailDto
 import com.example.mvvm_demo.data.remote.dto.CoinDto
 import retrofit2.http.GET
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface CoinPaprikaApi {
 
-    @GET("/v1/coins")
+    @GET("coins")
     suspend fun getCoins(): List<CoinDto>
 
-    @GET("/v1/coins/{coinId}")
+    @GET("coins/{coinId}")
     suspend fun getCoinById(@Path("coinId") coinId: String): CoinDetailDto
+
+    @GET("search")
+    suspend fun getCoinSearch(
+        @Query("q") query: String
+    )
 }
