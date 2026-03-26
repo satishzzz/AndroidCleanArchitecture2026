@@ -93,6 +93,6 @@ dependencies {
     implementation(libs.androidx.paging.runtime)
     implementation(libs.androidx.paging.compose)
 
-    //mock Server
-    implementation(libs.mockwebserver)
+    // Mock server should be test-only; keeping it off main classpath
+    testImplementation(libs.mockwebserver)
 }

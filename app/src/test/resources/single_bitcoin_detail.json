@@ -1,0 +1,59 @@
+{
+  "description": "Bitcoin is a decentralized digital currency.",
+  "development_status": "Working product",
+  "first_data_at": "2010-07-17T00:00:00Z",
+  "hardware_wallet": true,
+  "hash_algorithm": "SHA256",
+  "id": "btc-bitcoin",
+  "is_active": true,
+  "is_new": false,
+  "last_data_at": "2026-03-26T00:00:00Z",
+  "links": {
+    "explorer": ["https://blockchain.info/"],
+    "facebook": [],
+    "reddit": ["https://www.reddit.com/r/bitcoin"],
+    "source_code": ["https://github.com/bitcoin/bitcoin"],
+    "website": ["https://bitcoin.org"],
+    "youtube": []
+  },
+  "links_extended": [
+    {
+      "stats": {
+        "contributors": 1000,
+        "followers": 5000,
+        "stars": 75000,
+        "subscribers": 3000
+      },
+      "type": "github",
+      "url": "https://github.com/bitcoin/bitcoin"
+    }
+  ],
+  "message": "",
+  "name": "Bitcoin",
+  "open_source": true,
+  "org_structure": "Decentralized",
+  "proof_type": "PoW",
+  "rank": 1,
+  "started_at": "2009-01-03T00:00:00Z",
+  "symbol": "BTC",
+  "tags": [
+    {
+      "coin_counter": 0,
+      "ico_counter": 0,
+      "id": "currency",
+      "name": "Currency"
+    }
+  ],
+  "team": [
+    {
+      "id": "satoshi-nakamoto",
+      "name": "Satoshi Nakamoto",
+      "position": "Creator"
+    }
+  ],
+  "type": "coin",
+  "whitepaper": {
+    "link": "https://bitcoin.org/bitcoin.pdf",
+    "thumbnail": ""
+  }
+}

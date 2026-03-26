@@ -30,7 +30,7 @@ class CryptoListItemTest {
     @Test
     fun `Get Location List Success`() {
         runBlocking {
-            enqueueMockResponse("bitcoin_list_.json", 200)
+            enqueueMockResponse("bitcoin_list.json", 200)
             val dataList = apiService.getCoins()
             Assert.assertNotNull(dataList)
 //            assert(dataList.isEmpty())
