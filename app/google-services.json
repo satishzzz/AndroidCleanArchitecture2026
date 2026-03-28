@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "893595347017",
+    "project_id": "androidcleanarchitecture2026",
+    "storage_bucket": "androidcleanarchitecture2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:893595347017:android:3c8ba1340369a56e197798",
+        "android_client_info": {
+          "package_name": "com.example.mvvm_demo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC00mLsSQdxVyD5bsgSEbT2o_L9x9o6pMo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
