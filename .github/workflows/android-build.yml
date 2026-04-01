@@ -65,19 +65,41 @@ jobs:
       - name: Check Firebase distribution configuration
         id: firebase_config
         run: |
-          if [ -n "${{ secrets.FIREBASE_APP_ID }}" ] && [ -n "${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}" ] && [ -n "${{ secrets.FIREBASE_TESTER_GROUPS }}" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Firebase distribution skipped: FIREBASE_APP_ID, FIREBASE_SERVICE_ACCOUNT_JSON, or FIREBASE_TESTER_GROUPS is missing."
+          if [ -z "${{ secrets.FIREBASE_APP_ID }}" ]; then
+            echo "Missing required secret: FIREBASE_APP_ID"
+            exit 1
           fi
 
-      - name: Distribute Debug APK to Firebase App Distribution
-        if: ${{ steps.firebase_config.outputs.enabled == 'true' }}
+          if [ -z "${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}" ]; then
+            echo "Missing required secret: FIREBASE_SERVICE_ACCOUNT_JSON"
+            exit 1
+          fi
+
+          if [ -n "${{ secrets.FIREBASE_TESTER_GROUPS }}" ]; then
+            echo "mode=groups" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ secrets.FIREBASE_TESTER_EMAILS }}" ]; then
+            echo "mode=testers" >> "$GITHUB_OUTPUT"
+          else
+            echo "Missing recipient secret: set FIREBASE_TESTER_GROUPS or FIREBASE_TESTER_EMAILS"
+            exit 1
+          fi
+
+      - name: Distribute Debug APK to Firebase group(s)
+        if: ${{ steps.firebase_config.outputs.mode == 'groups' }}
         uses: wzieba/Firebase-Distribution-Github-Action@v1
         with:
           appId: ${{ secrets.FIREBASE_APP_ID }}
           serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           groups: ${{ secrets.FIREBASE_TESTER_GROUPS }}
+          file: app/build/outputs/apk/debug/app-debug.apk
+          releaseNotes: "CI build #${{ github.run_number }} from ${{ github.ref_name }}"
+
+      - name: Distribute Debug APK to tester email(s)
+        if: ${{ steps.firebase_config.outputs.mode == 'testers' }}
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: ${{ secrets.FIREBASE_APP_ID }}
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          testers: ${{ secrets.FIREBASE_TESTER_EMAILS }}
           file: app/build/outputs/apk/debug/app-debug.apk
           releaseNotes: "CI build #${{ github.run_number }} from ${{ github.ref_name }}"
