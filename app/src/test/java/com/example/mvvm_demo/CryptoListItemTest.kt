@@ -36,7 +36,14 @@ class CryptoListItemTest {
 //            assert(dataList.isEmpty())
         }
     }
-    private fun enqueueMockResponse(fileName: String,resCode: Int) {
+
+    @After
+    fun tearDown() {
+        mockWebServer.shutdown()
+    }
+
+    /* helper function*/
+    private fun enqueueMockResponse(fileName: String, resCode: Int) {
         javaClass.classLoader?.let {
             val inputStream = it.getResourceAsStream(fileName)
             val source = inputStream.source().buffer()
@@ -47,8 +54,4 @@ class CryptoListItemTest {
         }
     }
 
-    @After
-    fun tearDown() {
-        mockWebServer.shutdown()
-    }
 }
