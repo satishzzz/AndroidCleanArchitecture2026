@@ -6,7 +6,7 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
 
-interface CoinPaprikaApi {
+interface ApiService {
 
     @GET("coins")
     suspend fun getCoins(): List<CoinDto>

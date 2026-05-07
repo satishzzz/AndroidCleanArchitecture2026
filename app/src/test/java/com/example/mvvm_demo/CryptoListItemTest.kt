@@ -1,6 +1,6 @@
 package com.example.mvvm_demo
 
-import com.example.mvvm_demo.data.remote.CoinPaprikaApi
+import com.example.mvvm_demo.data.remote.ApiService
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -15,7 +15,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 class CryptoListItemTest {
     private lateinit var mockWebServer: MockWebServer
-    private lateinit var apiService: CoinPaprikaApi
+    private lateinit var apiService: ApiService
 
     @Before
     fun setUp() {
@@ -24,7 +24,7 @@ class CryptoListItemTest {
             .baseUrl(mockWebServer.url("/"))//We will use MockWebServers url
             .addConverterFactory(GsonConverterFactory.create())
             .build()
-            .create(CoinPaprikaApi::class.java)
+            .create(ApiService::class.java)
     }
 
     @Test

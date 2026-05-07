@@ -2,7 +2,7 @@ package com.example.mvvm_demo.di
 
 import com.example.mvvm_demo.BuildConfig
 import com.example.mvvm_demo.common.Constants
-import com.example.mvvm_demo.data.remote.CoinPaprikaApi
+import com.example.mvvm_demo.data.remote.ApiService
 import com.example.mvvm_demo.data.repository.CoinRepositoryImpl
 import com.example.mvvm_demo.domain.repository.CoinRepository
 import dagger.Module
@@ -43,18 +43,18 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun providePaprikaApi(okHttpClient: OkHttpClient): CoinPaprikaApi {
+    fun providePaprikaApi(okHttpClient: OkHttpClient): ApiService {
         return Retrofit.Builder()
             .baseUrl(Constants.BASE_URL)
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
-            .create(CoinPaprikaApi::class.java)
+            .create(ApiService::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideCoinRepository(api: CoinPaprikaApi): CoinRepository {
+    fun provideCoinRepository(api: ApiService): CoinRepository {
         return CoinRepositoryImpl(api)
     }
 }
