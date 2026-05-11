@@ -20,6 +20,7 @@ interceptor = "5.3.1"
 accompanist = "0.28.0"
 paging = "3.2.1"
 mockServer = "5.2.1"
+runtime = "1.11.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -64,6 +65,7 @@ accompanist-pager = { group = "com.google.accompanist", name = "accompanist-page
 
 # Mock Server
 mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "mockServer" }
+androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

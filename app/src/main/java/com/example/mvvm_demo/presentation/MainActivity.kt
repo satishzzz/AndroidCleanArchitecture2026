@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.mvvm_demo.presentation.coin_detail.CoinDetailScreen
 import com.example.mvvm_demo.presentation.coin_list.CoinListScreen
+import com.example.mvvm_demo.presentation.login.LoginScreen
 import com.example.mvvm_demo.presentation.ui.theme.CryptocurrencyAppYTTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -33,7 +34,8 @@ class MainActivity : ComponentActivity() {
                         composable(
                             route = Screen.CoinDetailScreen.route + "/{coinId}"
                         ) {
-                            CoinDetailScreen()
+                            //CoinDetailScreen()
+                            LoginScreen()
                         }
                     }
                 }
