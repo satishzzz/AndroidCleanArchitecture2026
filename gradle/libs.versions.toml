@@ -21,6 +21,7 @@ accompanist = "0.28.0"
 paging = "3.2.1"
 mockServer = "5.2.1"
 runtime = "1.11.1"
+mockkVersion = "1.13.12"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -63,9 +64,17 @@ androidx-paging-compose = { group = "androidx.paging", name = "paging-compose", 
 # Accompanist
 accompanist-pager = { group = "com.google.accompanist", name = "accompanist-pager", version.ref = "accompanist" }
 
-# Mock Server
-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "mockServer" }
 androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
+
+# UI Test
+compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+
+# Mock Server for retrofit api test
+mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "mockServer" }
+
+# mockk for viewmodel, use-case and for repository
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockkVersion" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

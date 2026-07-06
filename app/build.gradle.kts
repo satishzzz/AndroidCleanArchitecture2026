@@ -34,6 +34,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    //noinspection WrongGradleMethod
     kotlin {
         compilerOptions {
             jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
@@ -97,6 +98,12 @@ dependencies {
     implementation(libs.androidx.paging.runtime)
     implementation(libs.androidx.paging.compose)
 
-    // Mock server should be test-only; keeping it off main classpath
+    // mockwebserver should be test-only; keeping it off main classpath
     testImplementation(libs.mockwebserver)
+
+    // mockk for viewmodel, use-case and for repository
+    testImplementation(libs.mockk)
+
+    // UI test
+    androidTestImplementation(libs.compose.ui.test.junit4)
 }
