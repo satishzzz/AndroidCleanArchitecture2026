@@ -145,4 +145,5 @@ Jetpack Compose recomposes
 - Kotlin Coroutines
 - Flow / StateFlow
 - Navigation Compose
-- Gson or Kotlinx Serialization *(depending on your project)*
+- Gson
+- Unit testing
