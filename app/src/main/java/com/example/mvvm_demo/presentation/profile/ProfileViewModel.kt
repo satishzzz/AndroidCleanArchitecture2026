@@ -1,28 +1,77 @@
-import com.example.mvvm_demo.presentation.profile.ProfileUiState
+package com.example.mvvm_demo.presentation.profile
+
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.mvvm_demo.domain.use_case.get_profile.GetProfileUseCase
+import com.example.mvvm_demo.domain.use_case.get_profile.UpdateEmailUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class ProfileViewModel {
-    // Backing property to mutate state internally
-    private val _uiState = MutableStateFlow<ProfileUiState>(ProfileUiState.Idle)
+@HiltViewModel
+class UserProfileViewModel @Inject constructor(
+    private val getProfileUseCase: GetProfileUseCase,
+    private val updateEmailUseCase: UpdateEmailUseCase
+) : ViewModel() {
 
-    // Public read-only exposure to the UI layer
-    val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
+    // Immutable MVI Model State
+    private val _uiState = MutableStateFlow(UserProfileUiState())
+    val uiState: StateFlow<UserProfileUiState> = _uiState.asStateFlow()
 
-    fun fetchUserProfile(userId: String) {
-        _uiState.value = ProfileUiState.Loading
+    // Side Effects Channel
+    private val _uiEffect = Channel<UserProfileUiEffect>()
+    val uiEffect: Flow<UserProfileUiEffect> = _uiEffect.receiveAsFlow()
 
-        try {
-            // Fake API call logic simulation
-            val successData = ProfileUiState.Success(
-                username = "KotlinDev",
-                email = "dev@kotlin.org",
-                followersCount = 9500
+    // Single Entry Point for actions
+    fun handleIntent(intent: UserProfileIntent) {
+        when (intent) {
+            is UserProfileIntent.LoadProfile -> loadUserProfile()
+            is UserProfileIntent.EmailChanged -> updateEmailField(intent.newEmail)
+            is UserProfileIntent.SaveClicked -> saveProfileChanges()
+        }
+    }
+
+    private fun loadUserProfile() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+
+            getProfileUseCase().fold(
+                onSuccess = { user ->
+                    _uiState.update { it.copy(isLoading = false, userName = user.name, email = user.email) }
+                },
+                onFailure = { error ->
+                    _uiState.update { it.copy(isLoading = false) }
+                    _uiEffect.send(UserProfileUiEffect.ShowSnackbar(error.message ?: "Failed to load profile"))
+                }
             )
-            _uiState.value = successData
-        } catch (e: Exception) {
-            _uiState.value = ProfileUiState.Error(e.message ?: "Unknown Error")
+        }
+    }
+
+    private fun updateEmailField(newEmail: String) {
+        _uiState.update { it.copy(email = newEmail) }
+    }
+
+    private fun saveProfileChanges() {
+        viewModelScope.launch {
+            val currentEmail = _uiState.value.email
+            _uiState.update { it.copy(isSaving = true) }
+
+            updateEmailUseCase(currentEmail).fold(
+                onSuccess = {
+                    _uiState.update { it.copy(isSaving = false) }
+                    _uiEffect.send(UserProfileUiEffect.ShowSnackbar("Profile updated successfully!"))
+                    _uiEffect.send(UserProfileUiEffect.NavigateBack)
+                },
+                onFailure = { error ->
+                    _uiState.update { it.copy(isSaving = false) }
+                    _uiEffect.send(UserProfileUiEffect.ShowSnackbar(error.message ?: "Save failed"))
+                }
+            )
         }
     }
 }

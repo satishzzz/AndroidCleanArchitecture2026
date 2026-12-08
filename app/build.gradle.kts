@@ -10,7 +10,8 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.mvvm_demo"
+        //applicationId = "com.example.mvvm_demo"
+        applicationId = "com.satish.mvvm"
         minSdk = 31
         targetSdk = 36
         versionCode = 1
@@ -106,4 +107,11 @@ dependencies {
 
     // UI test
     androidTestImplementation(libs.compose.ui.test.junit4)
+
+    // data store and crypto to save data in encryptrd format using androidKeyStore
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.tink.android)
+
+    // play integrity dependency
+    implementation("com.google.android.play:integrity:1.6.0")
 }

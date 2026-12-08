@@ -7,6 +7,7 @@ import com.example.mvvm_demo.data.remote.dto.login_dto.LoginReqDto
 import com.example.mvvm_demo.data.remote.dto.login_dto.LoginResDto
 import com.example.mvvm_demo.data.remote.dto.login_dto.toLoginUserModel
 import com.example.mvvm_demo.domain.model.LoginUserModel
+import com.example.mvvm_demo.domain.model.ProfileUser
 import com.example.mvvm_demo.domain.repository.CoinRepository
 import javax.inject.Inject
 
@@ -24,5 +25,9 @@ class CoinRepositoryImpl @Inject constructor(
 
     override suspend fun login(req: LoginReqDto): LoginUserModel {
        return api.login(request = req).toLoginUserModel()
+    }
+
+    override suspend fun getProfile(): Result<ProfileUser> {
+        TODO("Not yet implemented")
     }
 }

@@ -9,7 +9,7 @@ class ClearTokenUseCase @Inject constructor(private val repository: SecureStorag
         const val KEY_AUTH_TOKEN = "auth_token"
     }
 
-    suspend fun saveToken(token: String) {
-        repository.saveString(KEY_AUTH_TOKEN, token)
+    suspend operator fun invoke() {
+        repository.remove(SaveAuthTokenUseCase.KEY_AUTH_TOKEN)
     }
 }

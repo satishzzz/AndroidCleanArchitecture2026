@@ -11,12 +11,14 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
+// This class code is updated one and only some code is inside the login folder
+// for e.g onEvent function and need to merge MutableSharedFlow code
 class LoginViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 
+    // below code is used for one time event for eg show toast, navigate to another screen
     private val _effect = MutableSharedFlow<LoginUiEffects>()
     val effect: SharedFlow<LoginUiEffects> = _effect.asSharedFlow()
 

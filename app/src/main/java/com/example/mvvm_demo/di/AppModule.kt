@@ -9,6 +9,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import okhttp3.CertificatePinner
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -33,7 +34,13 @@ object AppModule {
 
         }
 
+        // Temporary code to extract the SHA key for SSL pinning which, i kept in network_config_file
+        val dummyCertificatePinner = CertificatePinner.Builder()
+            .add("api.coinpaprika.com", "sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=")
+            .build()
+
         return OkHttpClient.Builder()
+           // .certificatePinner(dummyCertificatePinner)
             .addInterceptor(logging)
             .connectTimeout(60, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
