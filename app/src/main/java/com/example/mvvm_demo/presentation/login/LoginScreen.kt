@@ -75,6 +75,11 @@ fun LoginScreen(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = {},
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(text = "Register User!") }
+        Spacer(modifier = Modifier.height(16.dp))
 
         if (uiState.value.isLoading) {
 

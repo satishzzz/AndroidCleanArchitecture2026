@@ -28,7 +28,7 @@ fun UserProfileScreen(
         viewModel.uiEffect.collect { effect ->
             when (effect) {
                 is UserProfileUiEffect.NavigateBack -> onNavigateBack()
-                is UserProfileUiEffect.ShowSnackbar -> snackbarHostState.showSnackbar(effect.message)
+                is UserProfileUiEffect.ShowSnackBar -> snackbarHostState.showSnackbar(effect.message)
             }
         }
     }

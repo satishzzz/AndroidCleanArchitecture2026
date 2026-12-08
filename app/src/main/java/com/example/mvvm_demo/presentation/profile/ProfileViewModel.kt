@@ -19,7 +19,6 @@ class UserProfileViewModel @Inject constructor(
     private val updateEmailUseCase: UpdateEmailUseCase
 ) : ViewModel() {
 
-    // Immutable MVI Model State
     private val _uiState = MutableStateFlow(UserProfileUiState())
     val uiState: StateFlow<UserProfileUiState> = _uiState.asStateFlow()
 
@@ -46,7 +45,7 @@ class UserProfileViewModel @Inject constructor(
                 },
                 onFailure = { error ->
                     _uiState.update { it.copy(isLoading = false) }
-                    _uiEffect.send(UserProfileUiEffect.ShowSnackbar(error.message ?: "Failed to load profile"))
+                    _uiEffect.send(UserProfileUiEffect.ShowSnackBar(error.message ?: "Failed to load profile"))
                 }
             )
         }
@@ -64,12 +63,12 @@ class UserProfileViewModel @Inject constructor(
             updateEmailUseCase(currentEmail).fold(
                 onSuccess = {
                     _uiState.update { it.copy(isSaving = false) }
-                    _uiEffect.send(UserProfileUiEffect.ShowSnackbar("Profile updated successfully!"))
+                    _uiEffect.send(UserProfileUiEffect.ShowSnackBar("Profile updated successfully!"))
                     _uiEffect.send(UserProfileUiEffect.NavigateBack)
                 },
                 onFailure = { error ->
                     _uiState.update { it.copy(isSaving = false) }
-                    _uiEffect.send(UserProfileUiEffect.ShowSnackbar(error.message ?: "Save failed"))
+                    _uiEffect.send(UserProfileUiEffect.ShowSnackBar(error.message ?: "Save failed"))
                 }
             )
         }

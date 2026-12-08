@@ -29,8 +29,8 @@ class MainActivity : ComponentActivity() {
                         composable(
                             route = Screen.CoinListScreen.route
                         ) {
-                            CoinListScreen(navController)
-                            //LoginScreen()
+                            //CoinListScreen(navController)
+                            LoginScreen()
                         }
                         composable(
                             route = Screen.CoinDetailScreen.route + "/{coinId}"

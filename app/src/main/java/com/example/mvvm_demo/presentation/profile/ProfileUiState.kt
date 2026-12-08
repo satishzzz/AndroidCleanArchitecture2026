@@ -27,16 +27,3 @@ data class UserProfileUiState(
     val email: String = "",
     val isSaving: Boolean = false
 )
-
-// The MVI Intent (User/System Actions)
-sealed interface UserProfileIntent {
-    object LoadProfile : UserProfileIntent
-    data class EmailChanged(val newEmail: String) : UserProfileIntent
-    object SaveClicked : UserProfileIntent
-}
-
-// MVI Side Effects (One-time events that don't alter permanent state)
-sealed interface UserProfileUiEffect {
-    data class ShowSnackbar(val message: String) : UserProfileUiEffect
-    object NavigateBack : UserProfileUiEffect
-}
