@@ -10,7 +10,6 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        //applicationId = "com.example.mvvm_demo"
         applicationId = "com.satish.mvvm"
         minSdk = 31
         targetSdk = 36

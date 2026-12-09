@@ -8,20 +8,32 @@ import androidx.compose.ui.graphics.Color
 
 private val DarkColorPalette = darkColorScheme(
     primary = ColorPrimary,
+    primaryContainer = Color(0xFF004881),
+    onPrimaryContainer = Color(0xFFD1E4FF),
     background = DarkGray,
     onBackground = TextWhite,
-    onPrimary = DarkGray
+    surface = Color(0xFF1A1C1E),
+    onSurface = TextWhite
 )
 
 private val LightColorPalette = lightColorScheme(
     primary = ColorPrimary,
-    background = Color.White,
-    onBackground = MediumGray,
-    onPrimary = DarkGray
+    onPrimary = Color.White,
+    primaryContainer = PrimaryContainer,
+    onPrimaryContainer = OnPrimaryContainer,
+    background = BackgroundLight,
+    onBackground = TextPrimary,
+    surface = SurfaceLight,
+    onSurface = TextPrimary,
+    surfaceVariant = Color(0xFFF0F4F8),
+    onSurfaceVariant = TextSecondary
 )
 
 @Composable
-fun CryptocurrencyAppYTTheme(darkTheme: Boolean = true, content: @Composable() () -> Unit) {
+fun CryptocurrencyAppYTTheme(
+    darkTheme: Boolean = false,
+    content: @Composable () -> Unit
+) {
     val colors = if (darkTheme) {
         DarkColorPalette
     } else {

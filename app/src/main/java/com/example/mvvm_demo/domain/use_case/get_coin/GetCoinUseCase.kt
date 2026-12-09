@@ -1,7 +1,7 @@
 package com.example.mvvm_demo.domain.use_case.get_coin
 
 import com.example.mvvm_demo.common.Resource
-import com.example.mvvm_demo.data.remote.dto.toCoinDetail
+import com.example.mvvm_demo.data.mapper.toCoinDetail
 import com.example.mvvm_demo.domain.model.CoinDetail
 import com.example.mvvm_demo.domain.repository.CoinRepository
 import kotlinx.coroutines.flow.Flow
