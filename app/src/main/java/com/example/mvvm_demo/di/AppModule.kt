@@ -59,9 +59,9 @@ object AppModule {
             .create(ApiService::class.java)
     }
 
-    @Provides
+    /*@Provides
     @Singleton
     fun provideCoinRepository(api: ApiService): CoinRepository {
         return CoinRepositoryImpl(api)
-    }
+    }*/
 }
